@@ -5,13 +5,13 @@ const line =
 
 const words = line.trim().split(/\s+/).filter(Boolean);
 if (line.length < 1 || line.length > 200) {
-  throw new Error(`entry must be 1-200 chars, got ${line.length}`);
+  throw new Error(`battery verdict must fit 1-200 characters, but this draft has ${line.length}`);
 }
 if (words.length > 25) {
-  throw new Error(`entry must be at most 25 words, got ${words.length}`);
+  throw new Error(`battery verdict must stay within 25 words, but this draft has ${words.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
-console.log(`entry saved to /output/entry.txt — ${line.length} characters, ${words.length} words`);
+console.log(`saved the battery verdict to /output/entry.txt (${line.length} chars, ${words.length} words, inside both limits)`);
 console.log(line);
